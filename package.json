@@ -1,0 +1,18 @@
+{
+  "name": "supersimple",
+  "version": "1.0.0",
+  "description": "Simple AI skills for everyday dev workflows — deploy memory, and more to come",
+  "keywords": [
+    "skills",
+    "deploy",
+    "vercel",
+    "memory",
+    "ai"
+  ],
+  "pi": {
+    "skills": [
+      "./skills"
+    ]
+  },
+  "license": "MIT"
+}

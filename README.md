@@ -1,75 +1,53 @@
-# vercel-memory
+# Supersimple
 
-AI skill that records your last successful deployment to a `.deploy-memory.md` file — so Claude (or any AI assistant) never forgets how to deploy your project.
-
-## Problem
-
-Every new AI session starts fresh. It doesn't know:
-- What deploy command worked last time
-- Which env vars are needed
-- What gotchas you already solved
-
-You end up explaining the same deployment steps over and over.
-
-## Solution
-
-This skill teaches AI to:
-1. **Read** `.deploy-memory.md` before deploying
-2. **Write** `.deploy-memory.md` after a successful deploy
-
-The file stays in your project, so every future session just works.
+Simple AI skills for everyday dev workflows. Install once, every Claude session gets smarter.
 
 ## Install
 
-### Claude Code
+### Claude Code (recommended)
 
 ```bash
-# Clone into your skills directory
-git clone https://github.com/nicestman/supersimple.git ~/.claude/skills/vercel-memory
-```
-
-Or add as a git submodule in a team repo:
-
-```bash
-git submodule add https://github.com/nicestman/supersimple.git .claude/skills/vercel-memory
+claude plugin add github:dhabita/supersimple
 ```
 
 ### Manual
 
-Copy `SKILL.md` into `~/.claude/skills/vercel-memory/SKILL.md`.
+```bash
+git clone https://github.com/dhabita/supersimple.git ~/.claude/skills/supersimple
+```
 
-## How It Works
+## Skills
 
-After install, when you ask Claude to deploy:
+### `vercel-memory`
 
-1. Claude checks for `.deploy-memory.md` in your project root
-2. If found → follows the recorded steps
-3. If not found → deploys normally, then creates the file
-4. After success → updates the file with what worked
+Records your last successful deployment to `.deploy-memory.md` — so Claude never forgets how to deploy your project.
 
-### Example `.deploy-memory.md`
+**Problem:** Every new AI session starts fresh. You re-explain deploy steps every time.
+
+**Solution:** After a successful deploy, the skill writes the exact command, env vars, and gotchas to a file. Next session, Claude reads it first.
 
 ```markdown
 # Deploy Memory
-
 > Last successful deploy: 2026-12-04
 
 ## Command
 vercel deploy --prod
 
 ## Pre-requisites
-- Project linked via `vercel link` (team: acme, project: web-app)
+- Project linked via `vercel link`
 - Env vars: `DATABASE_URL`, `AUTH_SECRET` set via `vercel env`
 
 ## Gotchas
 - Must run `vercel link` first if cloned fresh
-- `AUTH_SECRET` was missing on first deploy — added via `vercel env add`
 ```
 
-## Should I commit `.deploy-memory.md`?
+## Contributing
 
-- **Yes** if it contains no secrets → whole team benefits
-- **No** (add to `.gitignore`) if pre-requisites mention sensitive values
+Add a new skill:
+
+1. Create `skills/your-skill-name/SKILL.md`
+2. Follow the frontmatter format (see existing skills)
+3. Submit a PR
 
 ## License
 
