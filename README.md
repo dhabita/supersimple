@@ -53,6 +53,14 @@ Protects `.env` files from being overwritten by AI. No more losing local secrets
 - Merges are key-by-key with user confirmation on conflicts
 - Deletions become comments, not data loss
 
+### `env-sync-guard`
+
+Forces AI to save env vars locally BEFORE pushing to any remote server.
+
+**Problem:** AI pushes secrets straight to Vercel without saving locally. When you migrate or the project gets deleted, those values are gone forever.
+
+**Solution:** Local `.env` is the source of truth, server is the copy. Write locally first, then push. Generated secrets (e.g. `openssl rand`) must be saved to file before piping to remote.
+
 ### `vercel-hygiene`
 
 Stops AI from creating duplicate Vercel projects and losing track of token ownership.
