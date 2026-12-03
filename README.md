@@ -53,6 +53,17 @@ Protects `.env` files from being overwritten by AI. No more losing local secrets
 - Merges are key-by-key with user confirmation on conflicts
 - Deletions become comments, not data loss
 
+### `vercel-hygiene`
+
+Stops AI from creating duplicate Vercel projects and losing track of token ownership.
+
+**Problem:** AI runs `vercel deploy` without checking if the project exists — creating duplicates. It also uses tokens without knowing whose account they belong to.
+
+**Solution:**
+- Always `vercel project ls` before deploying — link to existing, don't create new
+- `vercel whoami` on every token — record owner as comment in `.env`
+- Token must live in the project's `.env.local`, not floating in shell
+
 ## Contributing
 
 Add a new skill:
