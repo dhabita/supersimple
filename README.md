@@ -41,6 +41,18 @@ vercel deploy --prod
 - Must run `vercel link` first if cloned fresh
 ```
 
+### `env-shield`
+
+Protects `.env` files from being overwritten by AI. No more losing local secrets.
+
+**Problem:** AI pulls env vars from Vercel/server and overwrites your `.env` — destroying local-only values that exist nowhere else.
+
+**Solution:** The skill enforces strict rules:
+- Server pulls save to `.env.vercel.{timestamp}`, never overwrite existing files
+- Edits require backup first
+- Merges are key-by-key with user confirmation on conflicts
+- Deletions become comments, not data loss
+
 ## Contributing
 
 Add a new skill:
